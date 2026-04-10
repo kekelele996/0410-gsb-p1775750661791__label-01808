@@ -1,11 +1,9 @@
-const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const mongoose = require('mongoose');
-const cors = require('cors');
 require('dotenv').config();
 
-const app = express();
+const app = require('./app');
 const server = http.createServer(app);
 
 // 支持多个前端来源（教师端 + 学生端）
@@ -18,12 +16,6 @@ const io = new Server(server, {
     methods: ["GET", "POST"]
   }
 });
-
-// 中间件
-app.use(cors({
-  origin: CLIENT_URLS
-}));
-app.use(express.json());
 
 // MongoDB 连接
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/code-collaboration', {
@@ -39,13 +31,8 @@ mongoose.connection.on('error', (err) => {
   console.error('❌ MongoDB 连接错误:', err);
 });
 
-// 导入路由和 Socket 处理
-const sessionRoutes = require('./routes/sessions');
-const replayRoutes = require('./routes/replay');
+// 导入 Socket 处理
 const socketHandler = require('./services/socketHandler');
-
-app.use('/api/sessions', sessionRoutes);
-app.use('/api/replay', replayRoutes);
 
 // Socket.io 连接处理
 io.on('connection', (socket) => {
