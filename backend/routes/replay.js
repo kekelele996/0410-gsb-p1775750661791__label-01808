@@ -63,20 +63,22 @@ router.get('/:sessionId/student/:studentId/activity', async (req, res) => {
       });
     }
 
+    const events = activity.events || [];
+
     // 计算输入频率数据
-    const frequencyData = calculateFrequencyData(activity.events, parseInt(windowSize));
+    const frequencyData = calculateFrequencyData(events, parseInt(windowSize));
 
     res.json({
       success: true,
       sessionId,
       studentId,
-      events: activity.events,
+      events: events,
       frequencyData,
       totalInputs: activity.totalInputs,
       totalDeletes: activity.totalDeletes,
-      sessionDuration: activity.sessionDuration || 
-        (activity.events.length > 0 
-          ? activity.events[activity.events.length - 1].timestamp - activity.events[0].timestamp
+      sessionDuration: activity.sessionDuration ||
+        (events.length > 0
+          ? events[events.length - 1].timestamp - events[0].timestamp
           : 0)
     });
   } catch (error) {
@@ -92,16 +94,19 @@ router.get('/:sessionId/students/overview', async (req, res) => {
 
     const activities = await StudentActivity.find({ sessionId });
     
-    const overview = activities.map(activity => ({
-      studentId: activity.studentId,
-      totalInputs: activity.totalInputs,
-      totalDeletes: activity.totalDeletes,
-      totalEvents: activity.events.length,
-      sessionDuration: activity.sessionDuration || 
-        (activity.events.length > 0 
-          ? activity.events[activity.events.length - 1].timestamp - activity.events[0].timestamp
-          : 0)
-    }));
+    const overview = activities.map(activity => {
+      const events = activity.events || [];
+      return {
+        studentId: activity.studentId,
+        totalInputs: activity.totalInputs,
+        totalDeletes: activity.totalDeletes,
+        totalEvents: events.length,
+        sessionDuration: activity.sessionDuration ||
+          (events.length > 0
+            ? events[events.length - 1].timestamp - events[0].timestamp
+            : 0)
+      };
+    });
 
     res.json({
       success: true,
