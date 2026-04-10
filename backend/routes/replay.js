@@ -118,6 +118,9 @@ router.get('/:sessionId/students/overview', async (req, res) => {
 function calculateFrequencyData(events, windowSize = 60000) {
   if (!events || events.length === 0) return [];
 
+  // 防止 windowSize <= 0 导致的无限死循环，最小设置为 1 秒
+  const safeWindowSize = Math.max(parseInt(windowSize) || 1000, 1000);
+
   const sortedEvents = [...events].sort((a, b) => a.timestamp - b.timestamp);
   const startTime = sortedEvents[0].timestamp;
   const endTime = sortedEvents[sortedEvents.length - 1].timestamp;
@@ -126,7 +129,7 @@ function calculateFrequencyData(events, windowSize = 60000) {
   let currentWindow = startTime;
 
   while (currentWindow <= endTime) {
-    const windowEnd = currentWindow + windowSize;
+    const windowEnd = currentWindow + safeWindowSize;
     const count = sortedEvents.filter(
       e => e.timestamp >= currentWindow && e.timestamp < windowEnd
     ).length;
