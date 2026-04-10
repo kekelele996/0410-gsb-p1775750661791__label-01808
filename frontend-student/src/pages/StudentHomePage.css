@@ -1,0 +1,106 @@
+.student-home-page {
+  min-height: 100vh;
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.home-container {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.home-header {
+  margin-bottom: 40px;
+}
+
+.home-header h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #858585;
+  font-size: 16px;
+}
+
+.join-section {
+  margin-bottom: 40px;
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.session-input {
+  flex: 1;
+  padding: 14px 16px;
+  background-color: #252526;
+  border: 1px solid #3e3e42;
+  border-radius: 4px;
+  color: #d4d4d4;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.session-input:focus {
+  border-color: #007acc;
+}
+
+.session-input::placeholder {
+  color: #6a6a6a;
+}
+
+.join-btn {
+  background-color: #007acc;
+  border: none;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.join-btn:hover {
+  background-color: #005a9e;
+}
+
+.error-msg {
+  margin-top: 8px;
+  color: #f48771;
+  font-size: 13px;
+  text-align: left;
+}
+
+.help-section {
+  background-color: #252526;
+  border: 1px solid #3e3e42;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: left;
+}
+
+.help-section h3 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  color: #d4d4d4;
+}
+
+.help-section ol {
+  padding-left: 20px;
+  color: #858585;
+}
+
+.help-section li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}

@@ -1,0 +1,55 @@
+.code-editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #1e1e1e;
+}
+
+.editor-header {
+  padding: 8px 16px;
+  background-color: #252526;
+  border-bottom: 1px solid #3e3e42;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.editor-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.language-badge {
+  padding: 4px 8px;
+  background-color: #007acc;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.connection-status {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.connection-status.connected {
+  color: #4ec9b0;
+}
+
+.connection-status.disconnected {
+  color: #f48771;
+}
+
+.readonly-badge {
+  padding: 4px 8px;
+  background-color: #6a6a6a;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.editor-wrapper {
+  flex: 1;
+  overflow: hidden;
+}
